@@ -1,6 +1,6 @@
 package lt.frozenform.common
 
-class BCD: Number(), Comparable<BCD> {
+class BCD(): Number(), Comparable<BCD>, Iterable<Byte> {
 
     companion object {
 
@@ -15,6 +15,15 @@ class BCD: Number(), Comparable<BCD> {
 
     }
 
+    constructor(vararg digits: Byte) : this() {
+        this.digits = ByteArray(digits.size)
+        System.arraycopy(digits, 0, this.digits, 0, digits.size)
+    }
+
+    constructor(size: Int) : this() {
+        this.digits = ByteArray(size)
+    }
+
     private var digits: ByteArray = ByteArray(1)
 
     val size: Int
@@ -22,6 +31,10 @@ class BCD: Number(), Comparable<BCD> {
 
     operator fun get(index: Int): Byte {
         return digits[index]
+    }
+
+    operator fun set(index: Int, value: Byte) {
+        digits[index] = value
     }
 
     fun increment(): BCD {
@@ -119,7 +132,9 @@ class BCD: Number(), Comparable<BCD> {
         return result
     }
 
-
+    override fun iterator(): Iterator<Byte> {
+        return digits.iterator()
+    }
 
     override fun toString(): String {
         return digits.joinToString("")
