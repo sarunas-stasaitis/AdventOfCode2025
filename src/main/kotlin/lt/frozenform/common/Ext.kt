@@ -1,11 +1,15 @@
 package lt.frozenform.common
 
-class Ext {
+import org.jooq.lambda.Seq
 
-    companion object {
-        fun Array<Char>.string(): String {
-            return this.joinToString("")
-        }
+object Ext {
+
+    fun Array<Char>.string(): String {
+        return this.joinToString("")
+    }
+
+    fun <T> Iterable<T>.seq(): Seq<T> {
+        return Seq.seq(this)
     }
 
 }
