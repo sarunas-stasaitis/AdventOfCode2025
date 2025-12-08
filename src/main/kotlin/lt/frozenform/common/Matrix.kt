@@ -1,6 +1,5 @@
 package lt.frozenform.common
 
-import lt.frozenform.common.CardinalDirection4.*
 import java.io.PrintStream
 import java.util.EnumMap
 
@@ -73,6 +72,10 @@ class Matrix(
 
     fun neighbours(point: Point): Matrix = neighbours(point.x, point.y)
 
+    fun neighbours4(x: Int, y: Int): EnumMap<CardinalDirection4, Cell> {
+        return neighbours4(Point(x, y))
+    }
+
     fun neighbours4(pos: Point): EnumMap<CardinalDirection4, Cell> {
         val map = EnumMap<CardinalDirection4, Cell>(CardinalDirection4::class.java)
 
@@ -84,6 +87,50 @@ class Matrix(
         }
 
         return map
+    }
+
+    fun neighbours8(x: Int, y: Int): EnumMap<CardinalDirection8, Cell> {
+        return neighbours8(Point(x, y))
+    }
+
+
+    fun neighbours8(pos: Point): EnumMap<CardinalDirection8, Cell> {
+        val map = EnumMap<CardinalDirection8, Cell>(CardinalDirection8::class.java)
+
+        for (dir in CardinalDirection8.entries) {
+            val dirPos = pos + dir
+            if (contains(dirPos)) {
+                this[dirPos].let { map[dir] = Cell(dirPos, it) }
+            }
+        }
+
+        return map
+    }
+
+    fun neighborsBounded(cell: Cell): Matrix = neighborsBounded(cell.x, cell.y)
+
+    fun neighborsBounded(point: Point): Matrix = neighborsBounded(point.x, point.y)
+
+    fun neighborsBounded(x: Int, y: Int): Matrix {
+        var rx = x - 1
+        var ry = y - 1
+        var rWidth = 3
+        var rHeight = 3
+        if (rx < 0) {
+            rx = 0
+            rWidth--
+        }
+        if (ry < 0) {
+            ry = 0
+            rHeight--
+        }
+        if (rx + rWidth > width) {
+            rWidth = width - rx
+        }
+        if (ry + rHeight > height) {
+            rHeight = height - ry
+        }
+        return doSubmatrix(rx, ry, rWidth, rHeight)
     }
 
     fun submatrix(x: Int, y: Int, width: Int, height: Int): Matrix {

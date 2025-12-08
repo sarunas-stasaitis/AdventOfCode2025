@@ -72,6 +72,10 @@ data class Point(val x: Int, val y: Int) : Comparable<Point> {
         return Point(x + dir.dx, y + dir.dy)
     }
 
+    operator fun plus(dir: CardinalDirection8): Point {
+        return Point(x + dir.dx, y + dir.dy)
+    }
+
     operator fun minus(other: Point): Point {
         return Point(x - other.x, y - other.y)
     }
